@@ -1,16 +1,119 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="index.css">
-    </head>
-  <body>
-    <div class="US">
-    <header>
-    <h1>US interventions events randomizer</h1>
-    </header>
-    <button onclick="interFu()" id="interEl">Show intervention</button>
-    <h2 id="eventEl">Date & country</h2>
-    </div>
-    <script src="index.js"></script>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Interventions Atlas (1798–2004)</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="badge">Historical Data Atlas</span>
+        <h1>US Interventions Explorer</h1>
+        <p class="subtitle">
+          Interactive archive of US military & covert interventions abroad (1798–2004).
+        </p>
+      </header>
+
+      <section class="filters" aria-label="Filter interventions">
+        <div class="control-group">
+          <label for="searchInput">Search country or keyword</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="e.g. Panama, CIA, naval, 1954..."
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label for="eraFilter">Historical Era</label>
+            <select id="eraFilter">
+              <option value="all">All Eras</option>
+              <option value="19th">19th Century (1798–1899)</option>
+              <option value="imperial">Early 20th / Banana Wars (1900–1945)</option>
+              <option value="coldwar">Cold War (1946–1991)</option>
+              <option value="postcoldwar">Post-Cold War (1992–2004)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="regionFilter">Region</label>
+            <select id="regionFilter">
+              <option value="all">All Regions</option>
+              <option value="Latin America & Caribbean">Latin America & Caribbean</option>
+              <option value="Asia-Pacific">Asia-Pacific</option>
+              <option value="Middle East & North Africa">Middle East & North Africa</option>
+              <option value="Europe">Europe</option>
+              <option value="Sub-Saharan Africa">Sub-Saharan Africa</option>
+              <option value="North America">North America</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="typeFilter">Intervention Type</label>
+          <select id="typeFilter">
+            <option value="all">All Types</option>
+            <option value="Military Deployment">Military Deployment / Landing</option>
+            <option value="Covert / Regime Change">Covert / CIA / Regime Change</option>
+            <option value="Naval / Air Strike">Naval / Bombing / Air Strike</option>
+            <option value="Occupation / War">Full-Scale War / Occupation</option>
+          </select>
+        </div>
+
+        <div class="stats-bar">
+          <span id="counterText">Loading dataset...</span>
+          <button type="button" id="resetFiltersBtn" class="link-btn">Reset filters</button>
+        </div>
+      </section>
+
+      <article class="event-card" aria-live="polite">
+        <div class="event-meta">
+          <span class="pill pill-year" id="eventYear">—</span>
+          <span class="pill pill-region" id="eventRegion">—</span>
+          <span class="pill pill-type" id="eventType">—</span>
+        </div>
+        <h2 id="eventCountry">Select an event</h2>
+        <p id="eventSummary">Use the controls below or click any marker on the map.</p>
+      </article>
+
+      <nav class="nav-controls" aria-label="Event navigation">
+        <button type="button" id="prevBtn" class="btn btn-secondary" title="Previous (Left Arrow)">
+          ← Prev
+        </button>
+        <button type="button" id="randomBtn" class="btn btn-primary" title="Random (Spacebar)">
+          🎲 Random Event
+        </button>
+        <button type="button" id="nextBtn" class="btn btn-secondary" title="Next (Right Arrow)">
+          Next →
+        </button>
+      </nav>
+
+      <footer class="sidebar-footer">
+        <span>Shortcuts: <kbd>Space</kbd> Random · <kbd>←</kbd>/<kbd>→</kbd> Navigate</span>
+      </footer>
+    </aside>
+
+    <main class="map-container">
+      <div id="map" role="region" aria-label="World map of interventions"></div>
+    </main>
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="app.js"></script>
+</body>
 </html>
