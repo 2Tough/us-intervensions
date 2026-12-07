@@ -2,7 +2,7 @@
 
 An interactive geospatial web application that visualizes over two centuries of US military and covert interventions abroad. Originally built as a basic JavaScript randomizer exercise, this project was refactored into a data-driven historical atlas featuring interactive map navigation, multi-criteria filtering, and shareable deep links.
 
-![US Interventions Atlas Preview]<img width="2541" height="1244" alt="image" src="https://github.com/user-attachments/assets/f4ba5a98-1f10-48c5-be6d-dbf57565c1a7" />
+[US Interventions Atlas Preview]<img width="2541" height="1244" alt="image" src="https://github.com/user-attachments/assets/f4ba5a98-1f10-48c5-be6d-dbf57565c1a7" />
 
 
 ## Key Features
